@@ -88,8 +88,8 @@
   },
   "runtime": {
     "file": "stomach.glb",
-    "bytes": 1161368,
-    "sha256": "0cf2a92795026afae2020b96723a5007efa1976e0de231c778ad7d60bff8c462"
+    "bytes": 222456,
+    "sha256": "92fe775d99409dd213689ecde1b90413edf9e4b7757e292f9bb6c3dcc89f8470"
   },
   "structures": [
     {

@@ -1,10 +1,11 @@
 import { mkdir } from 'node:fs/promises'
 import { createHash } from 'node:crypto'
-import { Document, NodeIO } from '@gltf-transform/core'
+import { Document } from '@gltf-transform/core'
 import { BufferGeometry, Color, Float32BufferAttribute } from 'three'
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import inputs from './model-inputs.json'
 import { structures } from '../src/anatomy'
+import { compress, modelIO } from './compress-model'
 
 // Source z (mm, BodyParts3D Z-up frame) above which esophagus triangles are
 // dropped, keeping only its lowest ~8 cm where it meets the stomach.
@@ -158,7 +159,7 @@ for (const { structure, soup } of prepared) {
   )
   geometry.dispose()
 }
-const runtime = await new NodeIO().writeBinary(doc)
+const runtime = await (await modelIO()).writeBinary(await compress(doc))
 await Bun.write('public/models/stomach.glb', runtime)
 const manifest = {
   dataset: 'BodyParts3D',
